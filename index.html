@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Worlds — Taimoor Asghar</title>
+    <meta
+      name="description"
+      content="Small worlds made with math and GLSL shaders. A hobby gallery of seamless looping WebGL pieces by Taimoor Asghar."
+    />
+    <meta property="og:title" content="Code Worlds" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <main class="wrap" id="home">
+      <header class="hero">
+        <p class="kicker">Hobby studies in light</p>
+        <h1>Code Worlds</h1>
+        <p class="byline">Taimoor Asghar</p>
+        <p class="lede">Small worlds made with math and GLSL shaders</p>
+      </header>
+      <p class="notice" id="webglNotice" hidden>
+        These pieces need WebGL2. The previews below are stills; a current browser with hardware acceleration can play the live loops.
+      </p>
+      <section class="grid" id="grid" aria-label="Shader pieces"></section>
+      <p class="foot">
+        Written in WebGL2 and GLSL. No images, no engines — only equations.
+        <a href="https://github.com/taimoor-asghar">github.com/taimoor-asghar</a>
+      </p>
+    </main>
+
+    <div class="viewer" id="viewer" hidden>
+      <canvas id="stage" aria-label="Shader stage"></canvas>
+      <div class="topbar">
+        <button type="button" id="backBtn">Gallery</button>
+        <h2 id="pieceTitle">Piece</h2>
+        <button type="button" id="howBtn">How it's made</button>
+      </div>
+      <div class="controls">
+        <button type="button" id="playBtn">Pause</button>
+        <button type="button" id="restartBtn">Restart loop</button>
+        <button type="button" id="aspectBtn">9:16 reel</button>
+      </div>
+      <aside class="drawer" id="drawer" aria-hidden="true">
+        <button type="button" id="closeHow">Close</button>
+        <h3>How it's made</h3>
+        <div id="howBody"></div>
+      </aside>
+      <div class="fallback" id="fallback">
+        WebGL2 is required to view these pieces. Try a current desktop or mobile browser with hardware acceleration enabled.
+      </div>
+    </div>
+
+    <script type="module" src="js/gallery.js"></script>
+  </body>
+</html>
