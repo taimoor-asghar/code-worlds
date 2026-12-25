@@ -1,0 +1,16 @@
+{
+  "name": "code-worlds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code Worlds — seamless looping GLSL shader gallery by Taimoor Asghar",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "render": "node scripts/render-reel.mjs",
+    "previews": "node scripts/render-reel.mjs --previews",
+    "gifs": "node scripts/render-reel.mjs --gifs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

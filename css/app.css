@@ -1,0 +1,306 @@
+:root {
+  color-scheme: dark;
+  --bg: #07080c;
+  --bg-2: #0d1017;
+  --ink: #eef2f7;
+  --muted: #9aa6b8;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #d7b48a;
+  --card: #10141d;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(80, 110, 160, 0.16), transparent 60%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 4.5rem 0 2.5rem;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+  letter-spacing: 0.02em;
+}
+
+.byline {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.lede {
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  color: #c5cedb;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  padding: 1rem 0 4.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(215, 180, 138, 0.45);
+  outline: none;
+}
+
+.thumb {
+  aspect-ratio: 5 / 4;
+  background: #05060a center / cover no-repeat;
+}
+
+.card-body {
+  padding: 1rem 1.05rem 1.2rem;
+}
+
+.card h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.card p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.notice {
+  margin: 0 auto 1.2rem;
+  max-width: 36rem;
+  text-align: center;
+  color: #e7c9a4;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.foot {
+  padding: 0 0 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.foot a {
+  color: var(--accent);
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  background: #030407;
+  z-index: 20;
+  display: none;
+}
+
+.viewer.open {
+  display: block;
+}
+
+.viewer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer.reel canvas {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100vh * 9 / 16));
+  height: min(100vh, calc(100vw * 16 / 9));
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.topbar,
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.topbar {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(3, 4, 7, 0.72), transparent);
+}
+
+.controls {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(3, 4, 7, 0.78), transparent);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.topbar > *,
+.controls > * {
+  pointer-events: auto;
+}
+
+.viewer h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+button,
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(12, 16, 24, 0.72);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.48rem 0.9rem;
+  font: 500 0.86rem Outfit, sans-serif;
+  cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+  border-color: rgba(215, 180, 138, 0.5);
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  background: rgba(8, 10, 16, 0.94);
+  border-left: 1px solid var(--line);
+  padding: 1.3rem 1.2rem 2rem;
+  transform: translateX(104%);
+  transition: transform 220ms ease;
+  z-index: 3;
+  overflow: auto;
+}
+
+.drawer.open {
+  transform: none;
+}
+
+.drawer h3 {
+  margin: 0 0 0.8rem;
+  font-family: "Cormorant Garamond", Palatino, Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.drawer p {
+  color: #c5cedb;
+  line-height: 1.55;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: #d7dde8;
+  background: #05060a;
+  z-index: 4;
+}
+
+.fallback.show {
+  display: grid;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .controls {
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    padding-top: calc(0.9rem + env(safe-area-inset-top));
+  }
+
+  .viewer h2 {
+    font-size: 1.15rem;
+  }
+
+  button,
+  .btn {
+    padding: 0.55rem 0.8rem;
+  }
+}

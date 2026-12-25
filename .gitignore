@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+.cache/
+scripts/.tmp/
+gallery/*.mp4
+__cursor/
